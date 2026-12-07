@@ -1,0 +1,6 @@
+name: hook
+runs:
+  using: composite
+  steps:
+    - run: echo hi
+      shell: bash
