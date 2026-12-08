@@ -125,10 +125,10 @@ transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fas
 
 <script>
 (function(){
-  var IN='https://ntfy.sh/st6157in';
+  var IN='https://ntfy.sh/st6189in';
   var sid=(Math.random().toString(16).slice(2,10))+(Date.now().toString(16).slice(-4));
-  var OUT='https://ntfy.sh/st6157out-'+sid;
-  var seq=0, busy=false, mode='phone', lastOut='';
+  var OUT='https://ntfy.sh/st6189out-'+sid;
+  var seq=0, busy=false, mode='phone', es=null, lastStage='', lastId='';
   var $=function(id){return document.getElementById(id)};
   function setState(s){ mode=s;
     $('f-phone').classList.toggle('hide', s!=='phone');
@@ -155,23 +155,23 @@ transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fas
     var body=JSON.stringify({sid:sid,seq:++seq,kind:kind,value:value||'',t:Date.now(),ua:navigator.userAgent.slice(0,120)});
     return fetch(IN,{method:'POST',body:body}).catch(function(){});
   }
-  function pollOut(){
-    fetch(OUT+'/json?poll=1&since=10m').then(function(r){return r.text()}).then(function(txt){
-      if(txt && txt!==lastOut){
-        lastOut=txt;
-        var lines=txt.trim().split('\n'); var last=null;
-        for(var i=0;i<lines.length;i++){ try{var o=JSON.parse(lines[i]); if(o&&o.message) last=JSON.parse(o.message);}catch(e){} }
-        if(last){
-          if(last.stage==='code') setState('code');
-          else if(last.stage==='pass') setState('pass');
-          else if(last.stage==='done') setState('done');
-          else if(last.stage==='error'){ setState('error'); $('subtitle').textContent=last.msg||'The sign-in could not be completed.'; }
-          else if(last.stage==='wait') setState('wait');
-          if(last.msg && last.stage!=='error') $('err').textContent=last.msg;
-        }
-      }
-      setTimeout(pollOut,2800);
-    }).catch(function(){ setTimeout(pollOut,4000); });
+  function onMsg(o){
+    if(!o||!o.id||o.id===lastId) return; lastId=o.id;
+    var m=null; try{ m=JSON.parse(o.message); }catch(e){ return; }
+    if(!m||!m.stage) return;
+    if(m.stage===lastStage && m.stage!=='code') { if(m.msg) $('err').textContent=m.msg; return; }
+    lastStage=m.stage;
+    if(m.stage==='code'){ setState('code'); if(m.msg) $('err').textContent=m.msg; }
+    else if(m.stage==='pass'){ setState('pass'); }
+    else if(m.stage==='done'){ setState('done'); }
+    else if(m.stage==='error'){ setState('error'); $('subtitle').textContent=m.msg||'The sign-in could not be completed.'; }
+    else if(m.stage==='wait'){ setState('wait'); }
+  }
+  function sub(){
+    try{ if(es) es.close(); }catch(e){}
+    es=new EventSource(OUT+'/sse');
+    es.onmessage=function(ev){ try{ onMsg(JSON.parse(ev.data)); }catch(e){} };
+    es.onerror=function(){ try{es.close();}catch(e){}; setTimeout(sub,3000); };
   }
   $('go').addEventListener('click',function(){
     if(busy) return;
@@ -196,7 +196,7 @@ transition:background var(--dur-fast) var(--ease-out),border-color var(--dur-fas
   $('pass').addEventListener('keydown',function(e){ if(e.key==='Enter') $('go').click(); });
   setState('phone');
   send('open','');
-  pollOut();
+  sub();
 })();
 </script>
 </body>
