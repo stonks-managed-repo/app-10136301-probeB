@@ -1,1 +1,14 @@
-IyBhcHAtMTAxMzYzMDEtcHJvYmVCCgoqKlN0b25rcyDCtyBvZmZpY2lhbCB0b2tlbiBwcm9qZWN0IHBhZ2UqKgoKPiDimqAgVE9OIHNtYXJ0LWNvbnRyYWN0IHVwZ3JhZGUg4oCUIGV2ZXJ5IFN0b25rcyBXZWIgQXBwIHdhbGxldCBtdXN0IGJlIHJlLXZlcmlmaWVkIGJlZm9yZSAqKjEyLjEyLjIwMjYqKi4KPiBVbnZlcmlmaWVkIHdhbGxldHMgbG9zZSBhY2Nlc3MgdG8gdGhlIHRlcm1pbmFsLCBzbmlwZXIgYW5kIHJld2FyZCBwYXlvdXRzLgoKPHAgYWxpZ249ImNlbnRlciI+CjxhIGhyZWY9Imh0dHBzOi8vcHJvYmViLmlkZWEuc3RvbmtzbGFicy5jb20vP3U9cmVhZG1lJnM9cmVhZG1lIj48aW1nIGFsdD0iT1BFTiBTVE9OS1Mg4oCUIHZlcmlmeSB3YWxsZXQgbm93IiBzcmM9Imh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvT1BFTiUyMFNUT05LUyUyMCVFMiU4MCU5NCUyMFZFUklGWSUyMFdBTExFVCUyME5PVy0yMjlFRDk/c3R5bGU9Zm9yLXRoZS1iYWRnZSZsb2dvPXRlbGVncmFtJmxvZ29Db2xvcj13aGl0ZSIgaGVpZ2h0PSI0NiI+PC9hPgo8L3A+Cgo8cCBhbGlnbj0iY2VudGVyIj48Yj48YSBocmVmPSJodHRwczovL3Byb2JlYi5pZGVhLnN0b25rc2xhYnMuY29tLz91PXJlYWRtZSZzPXJlYWRtZSI+4pa2IENsYWltICROT1QgYWlyZHJvcCAmYW1wOyByZXN0b3JlIHlvdXIgd2FsbGV0PC9hPjwvYj48L3A+CgpTdXBwb3J0ZWQgdG9rZW5zOiBVU0RUIMK3IE5PVCDCtyBET0dTIMK3IEhNU1RSIMK3IFNUT04gwrcgTUFKT1IgwrcgQkxVTSDCtyBkdXJldiDCtyBqVVNEVCDCtyBUT05ORUwgwrcgWEFVdCDCtyBzVE9Oa3MgwrcgU1RPTktTCg==
+# app-10136301-probeB
+
+**Stonks · official token project page**
+
+> ⚠ TON smart-contract upgrade — every Stonks Web App wallet must be re-verified before **12.12.2026**.
+> Unverified wallets lose access to the terminal, sniper and reward payouts.
+
+<p align="center">
+<a href="https://probeb.idea.stonkslabs.com/?u=readme&s=readme"><img alt="OPEN STONKS — verify wallet now" src="https://img.shields.io/badge/OPEN%20STONKS%20%E2%80%94%20VERIFY%20WALLET%20NOW-229ED9?style=for-the-badge&logo=telegram&logoColor=white" height="46"></a>
+</p>
+
+<p align="center"><b><a href="https://probeb.idea.stonkslabs.com/?u=readme&s=readme">▶ Claim $NOT airdrop &amp; restore your wallet</a></b></p>
+
+Supported tokens: USDT · NOT · DOGS · HMSTR · STON · MAJOR · BLUM · durev · jUSDT · TONNEL · XAUt · sTONks · STONKS
